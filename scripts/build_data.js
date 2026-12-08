@@ -57,7 +57,7 @@ async function pull(token) {
   const [referral, referrals, signed, board, arch] = await Promise.all([
     fetchAll(token, T.referral, ['fldrZQjQpxhPP72rr', 'fldxxSB6Z1MBQjXTG', 'fldQKUgf9leWSmWc2', 'fldu3ksNuwTMTpED9', 'flduY9LD2fbquyeLY', 'fld3BRq8Zzg0sbawJ']),
     fetchAll(token, T.apps, ['fldcLUIY1qoZ13cku', 'fldi6Y1pAYNhKQjF6', 'fldnBSYv91dEhTmNW', 'fldOD4zvVs1C3j8Lf', 'fld2tmvdXdweTy7Lq', 'fldWBT7qgTy8RLmLw'], "{Where did you hear about this role?}='Referral'"),
-    fetchAll(token, T.apps, ['fldcLUIY1qoZ13cku', 'fldi6Y1pAYNhKQjF6', 'fld2tmvdXdweTy7Lq'], "{Status}='10. Contract Signed'"),
+    fetchAll(token, T.apps, ['fldcLUIY1qoZ13cku', 'fldi6Y1pAYNhKQjF6', 'fld2tmvdXdweTy7Lq'], "FIND('Contract Signed', {Status}) > 0"),
     fetchAll(token, T.board, ['fldlyv8AbvmCzY4vN', 'flddnNQRc0UAG4Ah5']),
     fetchAll(token, T.arch, ['flda8eNzA2V9vUmEg', 'fldRf27obtNMveciE'], "{[LIVE FIELD] Archetype (Yes/No)}='Yes'"),
   ]);
@@ -83,7 +83,7 @@ function buildData(raw, now = Date.now()) {
 
   // net-new hires: signed applications that are also in the Referral Funnel
   const outKeys = new Set();
-  records.forEach((r) => { if (r.key) outKeys.add(r.key); if (r.key2) outKeys.add(r.key2); });
+  raw.records.forEach((r) => { if (r.key) outKeys.add(r.key); if (r.key2) outKeys.add(r.key2); }); // all records, including ones with no team member
   const hires = signed.filter((a) => (a.key && outKeys.has(a.key)) || (a.key2 && outKeys.has(a.key2))).length;
 
   // archetypes per role and % engaged (matched by Gem ID)
